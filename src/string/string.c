@@ -2,34 +2,110 @@
 
 #include <string.h>
 
+/*
+nsigned long os_strlen(const char *s)
+{
+	unsigned long len;
+
+	for (len = 0; *s != '\0'; s++, len++) { }
+
+	return len;
+}
+
+char *os_strcpy(char *dest, const char *src)
+{
+	char *d;
+
+	for (d = dest; *src != '\0'; src++, d++)
+		*d = *src;
+	*d = *src;
+
+	return dest;
+}
+
+char *os_strcat(char *dest, const char *src)
+{
+	char *d = dest;
+	while(*d)
+		d++;
+	for (; *src != '\0'; src++, d++)
+		*d = *src;
+
+	*d = *src;
+
+	return dest;
+}
+*/
 char *strcpy(char *destination, const char *source)
 {
 	/* TODO: Implement strcpy(). */
+	char *d;
+
+	for (d = destination; *source != '\0'; source++, d++)
+		*d = *source;
+	/* Also place NUL byte. */
+	*d = *source;
+
 	return destination;
 }
 
 char *strncpy(char *destination, const char *source, size_t len)
 {
 	/* TODO: Implement strncpy(). */
+	char *d = destination;
+
+	for (unsigned long int i = 0; *source != '\0' && i < len; source++, d++, i++)
+		*d = *source;
+	/* Also place NUL byte. */
+	*d = *source;
+
 	return destination;
 }
 
 char *strcat(char *destination, const char *source)
 {
-	/* TODO: Implement strcat(). */
+	char *d = destination;
+	while(*d)
+		d++;
+	for (; *source!= '\0'; source++, d++)
+		*d = *source;
+
+	/* Also place NUL byte. */ 
+	*d = '\0';
+
 	return destination;
 }
 
 char *strncat(char *destination, const char *source, size_t len)
 {
-	/* TODO: Implement strncat(). */
+	char *d = destination;
+	while(*d)
+		d++;
+	for (unsigned long int i = 0; *source!= '\0' && i < len; source++, d++, i++)
+		*d = *source;
+
+	/* Also place NUL byte. */ 
+	//*d = *source;
+	*d = '\0';
 	return destination;
 }
 
 int strcmp(const char *str1, const char *str2)
 {
 	/* TODO: Implement strcmp(). */
-	return -1;
+	for (; *str1 && *str2; str1++, str2++) {
+        if(*str1 > *str2)
+			return 1;
+		else if(*str1 < *str2)
+			return -1;
+		
+    }
+	if (*str1 > *str2)
+        return 1;
+    else if (*str1 < *str2)
+        return -1;
+
+    return 0;
 }
 
 int strncmp(const char *str1, const char *str2, size_t len)
