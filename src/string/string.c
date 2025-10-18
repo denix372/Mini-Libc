@@ -111,7 +111,13 @@ int strcmp(const char *str1, const char *str2)
 int strncmp(const char *str1, const char *str2, size_t len)
 {
 	/* TODO: Implement strncmp(). */
-	return -1;
+	for (unsigned long int i= 0; *str1 && *str2 && i < len; str1++, str2++, i++) {
+        if(*str1 > *str2)
+			return 1;
+		else if(*str1 < *str2)
+			return -1;	
+    }
+    return 0;
 }
 
 size_t strlen(const char *str)
@@ -127,24 +133,60 @@ size_t strlen(const char *str)
 char *strchr(const char *str, int c)
 {
 	/* TODO: Implement strchr(). */
+	for(int i = 0; *str ; str++, i++){
+		if(*str == c)
+			return (char *)str;
+	}
 	return NULL;
 }
 
 char *strrchr(const char *str, int c)
 {
-	/* TODO: Implement strrchr(). */
-	return NULL;
+    char *d = (char *)str;
+    int cnt = 0;
+
+    while (*d) {
+        d++;
+        cnt++;
+    }
+
+    for (int i = 0; i < cnt; i++) {
+        if (*(str + cnt - i - 1) == (char)c)
+            return (char *)(str + cnt - i - 1);
+    }
+
+    return NULL;
 }
+
 
 char *strstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strstr(). */
+	int cnt = 0;
+	char *d = (char *)needle;
+	while(*d){
+		cnt++;
+		d++;
+	}
+	
+	for(; *haystack; haystack++){
+		char *h = (char *)haystack;
+		char *n = (char *)needle;
+		int ok = 1;
+		for(int i =0; i < cnt && *h; i++, h++, n++){
+			if(*h != *n)
+				ok = 0;
+		}
+		if(ok == 1)
+			return (char *)haystack;
+	}
 	return NULL;
 }
 
 char *strrstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strrstr(). */
+	
 	return NULL;
 }
 
