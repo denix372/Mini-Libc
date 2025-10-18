@@ -23,6 +23,15 @@ typedef unsigned long uint64_t;
 typedef int int32_t;
 typedef long int64_t;
 
-#define NULL	((void *) 0)
+
+/* Time types */
+typedef long time_t;
+
+struct timespec {
+    time_t tv_sec;   /* seconds */
+    long   tv_nsec;  /* nanoseconds */
+};
+
+#define NULL ((void *) 0)
 
 #endif
