@@ -186,30 +186,87 @@ char *strstr(const char *haystack, const char *needle)
 char *strrstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strrstr(). */
+	int nlen = 0, hlen = 0;
+	char *d = (char *)needle;
+	while(*d){
+		nlen++;
+		d++;
+	}
+	d = (char *)haystack;
+	while(*d){
+		hlen++;
+		d++;
+	}
+
 	
+	for(int i = hlen - nlen; i>=0; i--){
+		char *h = (char *)(haystack + i);
+		char *n = (char *)needle;
+		int ok = 1;
+
+		for(int j =0; j <nlen; j++){
+			if(*(h+j) != *(n+j)){
+				ok = 0;
+				break;
+			}
+		}
+		if(ok == 1)
+			return (char *)(haystack + i);
+	}
 	return NULL;
 }
 
 void *memcpy(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
+	for(size_t i = num - 1; i > 0 ; i--)
+			*((char *)destination + i) = * ( (char *)source + i);
 	return destination;
 }
 
+/*
+void *my_memcpy(void *dest, const void *src, size_t n) {
+	if (src < dest && dest < src + n) {
+		for (int i = n - 1; i >= 0; i--)
+			*((char *)dest + i) = *((char *)src + i);
+	} else {
+		for (size_t i = 0; i < n; i++)
+			*((char *)dest + i) = *((char *)src + i);
+	}
+	return dest;
+}
+*/
+
+    
 void *memmove(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memmove(). */
+	if( source < destination && destination < source + num){
+		for(int i = num -1 ; i >= 0 ; i--)
+			*((char *)destination + i ) = * ( ( char *)source + i );
+	} else {
+		for(size_t i = 0; i < num; i++)
+			*((char *)destination + i) = * ( ( char *)source + i);
+	}
 	return destination;
 }
 
+
 int memcmp(const void *ptr1, const void *ptr2, size_t num)
 {
-	/* TODO: Implement memcmp(). */
-	return -1;
+	for (unsigned long int i= 0; *(char *)ptr1 && *(char *)ptr2 && i < num; ptr1++, ptr2++, i++) {
+        if(*(char *)ptr1 > *(char *)ptr2)
+			return 1;
+		else if(*(char *)ptr1 < *(char *)ptr2)
+			return -1;	
+    }
+    return 0;
 }
+
 
 void *memset(void *source, int value, size_t num)
 {
-	/* TODO: Implement memset(). */
-	return source;
+    for (unsigned long int i = 0; i < num; i++)
+        *((unsigned char *)source + i)= (unsigned char)value;
+    return source;
 }
