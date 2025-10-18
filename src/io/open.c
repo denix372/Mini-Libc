@@ -7,6 +7,12 @@
 
 int open(const char *filename, int flags, ...)
 {
-	/* TODO: Implement open system call. */
-	return -1;
+    int res = syscall(2, filename, flags, 0, 0, 0, 0);
+
+    if (res < 0) {
+        errno = -res;
+        return -1;
+    }
+
+    return res;
 }
