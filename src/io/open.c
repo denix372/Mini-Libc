@@ -7,7 +7,7 @@
 
 int open(const char *filename, int flags, ...)
 {
-    int res = syscall(2, filename, flags, 0, 0, 0, 0);
+    int res = syscall(__NR_open, filename, flags, 0, 0, 0, 0);
 
     if (res < 0) {
         errno = -res;
