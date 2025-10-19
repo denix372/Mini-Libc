@@ -45,7 +45,7 @@ int fstatat_statx(int fd, const char *restrict path, struct stat *restrict st, i
 	/* TODO: Implement fstatat_statx(). Use statx and makedev above. */
 	int res = syscall(__NR_newfstatat, fd, path, st, flag);
 
-	if( res < 0) {
+	if (res < 0){
 		errno = -res;
 		return -1;
 	}
@@ -57,7 +57,7 @@ int fstatat(int fd, const char *restrict path, struct stat *restrict st, int fla
 	/* TODO: Implement fstatat(). Use fstatat_statx(). */
 	int res = syscall(__NR_newfstatat, fd, path, st, flag);
 
-	if( res < 0) {
+	if (res < 0) {
 		errno = -res;
 		return -1;
 	}
