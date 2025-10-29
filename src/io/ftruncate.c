@@ -11,7 +11,8 @@ int ftruncate(int fd, off_t length)
 
     if (ret < 0) {
         errno = -ret;
-        return -1;
+        ret = -1;
+        return ret;
     }
     return 0;
 }

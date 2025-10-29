@@ -11,7 +11,7 @@ off_t lseek(int fd, off_t offset, int whence)
 
 	if (ret < 0) {
 		errno = -ret;
-		return -1;
+		ret = -1;
 	}
 
 	return ret;
