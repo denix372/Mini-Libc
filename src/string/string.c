@@ -2,40 +2,6 @@
 
 #include <string.h>
 
-/*
-nsigned long os_strlen(const char *s)
-{
-				unsigned long len;
-
-				for (len = 0; *s != '\0'; s++, len++) { }
-
-				return len;
-}
-
-char *os_strcpy(char *dest, const char *src)
-{
-				char *d;
-
-				for (d = dest; *src != '\0'; src++, d++)
-								*d = *src;
-				*d = *src;
-
-				return dest;
-}
-
-char *os_strcat(char *dest, const char *src)
-{
-				char *d = dest;
-				while(*d)
-								d++;
-				for (; *src != '\0'; src++, d++)
-								*d = *src;
-
-				*d = *src;
-
-				return dest;
-}
-*/
 char* strcpy(char* destination, const char* source)
 {
 	/* TODO: Implement strcpy(). */
@@ -43,7 +9,8 @@ char* strcpy(char* destination, const char* source)
 
 	for (d = destination; *source != '\0'; source++, d++)
 		*d = *source;
-	/* Also place NUL byte. */
+
+	// punem si NULL pe ultima pozitie
 	*d = *source;
 
 	return destination;
@@ -57,7 +24,7 @@ char* strncpy(char* destination, const char* source, size_t len)
 	for (unsigned long int i = 0; *source != '\0' && i < len;
 		 source++, d++, i++)
 		*d = *source;
-	/* Also place NUL byte. */
+	// punem si NULL pe ultima pozitie
 	*d = *source;
 
 	return destination;
@@ -71,8 +38,8 @@ char* strcat(char* destination, const char* source)
 	for (; *source != '\0'; source++, d++)
 		*d = *source;
 
-	/* Also place NUL byte. */
-	*d = '\0';
+	// punem si NULL pe ultima pozitie
+	*d = *source;
 
 	return destination;
 }
@@ -86,8 +53,7 @@ char* strncat(char* destination, const char* source, size_t len)
 		 source++, d++, i++)
 		*d = *source;
 
-	/* Also place NUL byte. */
-	//*d = *source;
+	// punem si NULL pe ultima pozitie
 	*d = '\0';
 	return destination;
 }
@@ -147,11 +113,13 @@ char* strrchr(const char* str, int c)
 	char* d = (char*)str;
 	int cnt = 0;
 
+	// contorizam lungimea
 	while (*d) {
 		d++;
 		cnt++;
 	}
 
+	// facem o parcurgere inversa pentru a returna ultima aparitie a lui c
 	for (int i = 0; i < cnt; i++) {
 		if (*(str + cnt - i - 1) == (char)c)
 			return (char*)(str + cnt - i - 1);
@@ -165,11 +133,14 @@ char* strstr(const char* haystack, const char* needle)
 	/* TODO: Implement strstr(). */
 	int cnt = 0;
 	char* d = (char*)needle;
+
+	// contorizam lungimea lui needle (sirului de cautat)
 	while (*d) {
 		cnt++;
 		d++;
 	}
 
+	// parcurgerm haystack (sirul in care cautam)
 	for (; *haystack; haystack++) {
 		char* h = (char*)haystack;
 		char* n = (char*)needle;
@@ -178,6 +149,7 @@ char* strstr(const char* haystack, const char* needle)
 			if (*h != *n)
 				ok = 0;
 		}
+		//daca gasim prima apartitie, o returnam imediat
 		if (ok == 1)
 			return (char*)haystack;
 	}
@@ -189,10 +161,13 @@ char* strrstr(const char* haystack, const char* needle)
 	/* TODO: Implement strrstr(). */
 	int nlen = 0, hlen = 0;
 	char* d = (char*)needle;
+
+	// analog , dar acum contorizam lungimile ambelor siruri
 	while (*d) {
 		nlen++;
 		d++;
 	}
+
 	d = (char*)haystack;
 	while (*d) {
 		hlen++;
@@ -210,12 +185,16 @@ char* strrstr(const char* haystack, const char* needle)
 				break;
 			}
 		}
+		// returnam ultima aparitie imediat dupa ce o gasim
 		if (ok == 1)
 			return (char*)(haystack + i);
 	}
 	return NULL;
 }
 
+// functie preluata din laboratoarele de PCLP2
+// Daca sirurile nu se suprapun, copiem normal caracter cu caracter
+// iar daca se suprapun copiem de la coada la cap
 void* memcpy(void* destination, const void* source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
@@ -229,19 +208,7 @@ void* memcpy(void* destination, const void* source, size_t num)
 	return destination;
 }
 
-/*
-void *my_memcpy(void *dest, const void *src, size_t n) {
-				if (src < dest && dest < src + n) {
-								for (int i = n - 1; i >= 0; i--)
-												*((char *)dest + i) = *((char
-*)src + i); } else { for (size_t i = 0; i < n; i++)
-												*((char *)dest + i) = *((char
-*)src + i);
-				}
-				return dest;
-}
-*/
-
+// analog functiei memcpy
 void* memmove(void* destination, const void* source, size_t num)
 {
 	/* TODO: Implement memmove(). */
@@ -259,6 +226,7 @@ int memcmp(const void* ptr1, const void* ptr2, size_t num)
 {
 	for (unsigned long int i = 0; *(char*)ptr1 && *(char*)ptr2 && i < num;
 		 ptr1++, ptr2++, i++) {
+		// facem cast la void* si comparam fiecare caracter
 		if (*(char*)ptr1 > *(char*)ptr2)
 			return 1;
 		else if (*(char*)ptr1 < *(char*)ptr2)
@@ -269,6 +237,7 @@ int memcmp(const void* ptr1, const void* ptr2, size_t num)
 
 void* memset(void* source, int value, size_t num)
 {
+	// setam caracter cu caracter
 	for (unsigned long int i = 0; i < num; i++)
 		*((unsigned char*)source + i) = (unsigned char)value;
 	return source;

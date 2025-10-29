@@ -11,8 +11,9 @@
 void *malloc(size_t size)
 {
 	void *res = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS , -1, 0);
-	if( res  == MAP_FAILED)
+	if (res == MAP_FAILED)
 		return NULL;
+	mem_list_add(res, size);
 	return res;
 }
 
@@ -27,9 +28,12 @@ void free(void *ptr)
 {
 	/* TODO: Implement free(). */
 	if (ptr != NULL) {
-        struct mem_list *mem = (struct mem_list *)ptr - 1;
-        munmap(mem, mem->len + sizeof(struct mem_list));
-    }
+		struct mem_list *mem = mem_list_find(ptr);
+		if(mem){
+			munmap(ptr, mem->len);
+			mem_list_del(ptr);
+		}
+	}
 }
 
 void *realloc(void *ptr, size_t size)
