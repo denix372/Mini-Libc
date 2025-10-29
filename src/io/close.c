@@ -7,12 +7,12 @@
 
 int close(int fd)
 {
-	/* TODO: Implement close(). */
+	// analog cu functie open, facem acelasi syscall cu parametrii dati
 	long ret = syscall(__NR_close, fd, 0, 0, 0, 0, 0);
 
 	if (ret < 0) {
 		errno = -ret;
-		return -1;
+		ret = -1;
 	}
 	return ret;
 }
