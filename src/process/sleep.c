@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
-#include <errno.h>
-#include <internal/io.h>
+#include <fcntl.h>
 #include <internal/syscall.h>
-#include <internal/types.h>
-#include <stdlib.h>
+#include <stdarg.h>
+#include <errno.h>
 
 // am adaugat time.h
 #include <time.h>
