@@ -43,23 +43,23 @@ struct statx {
 int fstatat_statx(int fd, const char *restrict path, struct stat *restrict st, int flag)
 {
 	/* TODO: Implement fstatat_statx(). Use statx and makedev above. */
-	int res = syscall(__NR_newfstatat, fd, path, st, flag);
+	int ret = syscall(__NR_newfstatat, fd, path, st, flag, 0);
 
-	if (res < 0){
-		errno = -res;
-		return -1;
+	if (ret < 0){
+		errno = -ret;
+		ret = -1;
 	}
-	return res;
+	return ret;
 }
 
 int fstatat(int fd, const char *restrict path, struct stat *restrict st, int flag)
 {
 	/* TODO: Implement fstatat(). Use fstatat_statx(). */
-	int res = syscall(__NR_newfstatat, fd, path, st, flag);
+	int ret = syscall(__NR_newfstatat, fd, path, st, flag, 0);
 
-	if (res < 0) {
-		errno = -res;
-		return -1;
+	if (ret < 0) {
+		errno = -ret;
+		ret = -1;
 	}
-	return res;
+	return ret;
 }

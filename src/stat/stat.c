@@ -5,14 +5,15 @@
 #include <internal/syscall.h>
 #include <sys/stat.h>
 
+// informatii preluate de aici https://man7.org/linux/man-pages/man2/stat.2.html
 int stat(const char* restrict path, struct stat* restrict buf)
 {
 	/* TODO: Implement stat(). */
-	int res = syscall(__NR_stat, path, buf);
+	int ret = syscall(__NR_stat, path, buf);
 
-	if (res < 0) {
-		errno = -res;
-		return -1;
+	if (ret < 0) {
+		errno = -ret;
+		ret = -1;
 	}
-	return res;
+	return ret;
 }

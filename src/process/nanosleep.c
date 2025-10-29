@@ -1,18 +1,19 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
-#include <internal/io.h>
+#include <fcntl.h>
 #include <internal/syscall.h>
-#include <internal/types.h>
+#include <stdarg.h>
 #include <errno.h>
-#include <stdlib.h>
 
+// https://man7.org/linux/man-pages/man2/nanosleep.2.html
 int nanosleep(const struct timespec *duration, struct timespec *rem)
 {
-    long ret = syscall(__NR_nanosleep, duration, rem);
+    long ret = syscall(__NR_nanosleep, duration, rem, 0, 0, 0);
 
     if (ret < 0) {
         errno = -ret;
-        return -1;
+        ret = -1;
+        return ret;
     }
     return 0;
 }
