@@ -8,7 +8,7 @@
 
 int nanosleep(const struct timespec *duration, struct timespec *rem)
 {
-    long ret = syscall(35, duration, rem);
+    long ret = syscall(__NR_nanosleep, duration, rem);
 
     if (ret < 0) {
         errno = -ret;

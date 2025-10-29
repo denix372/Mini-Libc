@@ -8,6 +8,7 @@ extern "C" {
 #endif
 
 /* TODO: Add puts() declaration. */
+void puts(const char *msg); // NOLINT
 
 #ifdef __cplusplus
 }
